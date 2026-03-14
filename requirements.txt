@@ -1,0 +1,12 @@
+langchain
+langchain-openai
+openai
+faiss-cpu
+pandas
+numpy
+python-dotenv
+streamlit
+tqdm
+tiktoken
+duckdb
+sentence-transformers
