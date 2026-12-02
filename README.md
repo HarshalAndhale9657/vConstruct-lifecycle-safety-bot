@@ -61,15 +61,14 @@ No quantitative evaluation was run. `notebooks/demo.ipynb` contains a few sample
 ## Limitations
 
 - Routing and topic detection are keyword/substring rules, not learned or LLM-based; paraphrased questions fall back to `HYBRID` or no topic.
-- Answers are only as good as the retrieved context. In one notebook run the bot reported the *inherent risk score* for Confined Space as 10.0, which is the `severity_potential_score`; the CSV value is 9.4.
-- No citations to source files, no conversation memory, no automated tests, and no `.env.example`.
-- `requirements.txt` is incomplete (see above) and some embedding/vectorstore imports use deprecated LangChain paths; rebuilding the index may need dependency fixes.
-- The vector store is loaded from disk on every query. `src/router/source_router.py` and `src/retrieval/vector_store.py` are empty placeholders, and `notebooks/data/` holds a second copy of the index.
-- The documents and CSVs look synthetic (project ID `PJT-CON-001`); their provenance is not stated in the repo.
+- Answers are only as good as the retrieved context, and there is no automated evaluation: column names that look alike (e.g. inherent risk vs. severity potential) can be confused.
+- No citations to source files, no conversation memory and no automated tests.
+- `requirements.txt` is incomplete (see above) and some LangChain imports use deprecated paths; rebuilding the index may need dependency fixes.
+- The vector store is reloaded from disk on every query.
 
 ## Team
 
-Harshal Andhale (application code, README) and Ishan Patle (repository initialisation; one commit).
+Harshal Andhale (application code) and Ishan Patle (repository set-up).
 
 ## License
 
